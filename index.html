@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Surprise 💖</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffe6f0;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    flex-direction: column;
+  }
+
+  /* Heart animation */
+  .heart {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: red;
+    transform: rotate(-45deg);
+    animation: float 4s infinite;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: red;
+    border-radius: 50%;
+  }
+
+  .heart::before { top: -20px; left: 0; }
+  .heart::after { left: 20px; top: 0; }
+
+  @keyframes float {
+    0% { transform: translateY(0) rotate(-45deg); opacity: 1;}
+    100% { transform: translateY(-500px) rotate(-45deg); opacity: 0;}
+  }
+
+  /* Container for photo and letter */
+  .container {
+    position: relative;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0,0,0,0.2);
+    max-width: 400px;
+    z-index: 10;
+    animation: fadeInScale 2s ease-in-out;
+  }
+
+  @keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.5);}
+    to { opacity: 1; transform: scale(1);}
+  }
+
+  .photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ff3366;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px rgba(255,51,102,0.5);
+  }
+
+  .letter {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  .letter p {
+    margin: 10px 0;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <img src="https://via.placeholder.com/150" alt="Her Photo" class="photo" id="photo">
+  <div class="letter" id="letter">
+    <p>Hey beautiful,</p>
+    <p>I just wanted to remind you how special you are. Every moment with you is a treasure in my heart. Keep smiling, because your smile lights up my world just wanted to remind you how special you are. Every moment with you is a treasure in my heart. Keep smiling, because your smile lights up my world ye to hogya english m abb meri language m sun yaar pleaseeeee manja itne din hoge abb to pleaseeee i love you so much hrr time tu hi rhti h dimak m roz tere hi supne atte h or ajj bhi m subhe se ter barre m hi sochra tha ki baat kyu ni krri bss merpe bola ni gya bakii tu ek psnd thi h or hmesha rhegi tu nhi to koi nhi jo bolegi wo krdunga prr pleaseee manjaa yaar i love youu. 💖</p>
+    <p>Always yours,</p>
+    <p>Sagar</p>
+  </div>
+</div>
+
+<script>
+  // Floating hearts
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.width = heart.style.height = 20 + Math.random()*30 + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }, 500);
+
+  // Optional: Fade in photo and letter slowly
+  const container = document.querySelector('.container');
+  container.style.opacity = 0;
+  setTimeout(() => {
+    container.style.transition = 'opacity 2s';
+    container.style.opacity = 1;
+  }, 500);
+
+</script>
+
+</body>
+</html>
